@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/UnityThemes/Class05/DistanceText.uss?fileID=7433441132597879392&amp;guid=c56475e9163180245a1f43c6e1cc203a&amp;type=3#DistanceText"/>
+    <ui:Label text="離目標還有 {:F2} m" name="title" class="text"/>
+</ui:UXML>
