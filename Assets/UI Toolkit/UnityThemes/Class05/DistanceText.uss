@@ -1,6 +1,0 @@
-.text {
-    font-size: 28px;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/UnityThemes/LXGWWenKaiTC-Regular.ttf?fileID=12800000&guid=6adf553c427d15c408bd7d2c1f528471&type=3#LXGWWenKaiTC-Regular");
-    align-self: center;
-    top: 40%;
-}

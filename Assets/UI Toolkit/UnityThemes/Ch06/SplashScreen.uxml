@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/UnityThemes/Ch06/SplashScreen.uss?fileID=7433441132597879392&amp;guid=89c6aea173ca93941923d2fea86466e0&amp;type=3#SplashScreen"/>
+    <ui:VisualElement name="SplashImage" style="flex-grow: 1; transition-property: opacity; transition-duration: 0.75s; transition-timing-function: ease-in;">
+        <ui:Image name="Image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Scenes/Ch06/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202026-11-01%20205448.png?fileID=21300000&amp;guid=7dc8f8772f4913e48b3bd9bb3bfc7d05&amp;type=3#螢幕擷取畫面 2026-11-01 205448&quot;);"/>
+    </ui:VisualElement>
+</ui:UXML>

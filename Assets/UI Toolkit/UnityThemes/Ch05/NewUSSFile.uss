@@ -1,0 +1,9 @@
+
+
+.fadeTo {
+    background-color: rgb(0, 0, 0);
+    transition-duration: 0.75s;
+    transition-timing-function: ease-in;
+    opacity: 0;
+    transition-property: opacity;
+}
