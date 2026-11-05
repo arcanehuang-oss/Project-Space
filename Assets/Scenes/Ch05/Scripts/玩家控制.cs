@@ -26,11 +26,9 @@ public class PlayerController : MonoBehaviour
         root = GetComponent<UIDocument>().rootVisualElement;
         fadePanel = root.Q<VisualElement>("fadePanel");
 
-        // 初始化內部組件並播放飛行時音效
+        // 初始化內部組件
         rb = GetComponent<Rigidbody>();
         audioSource = AudioSystem.AudioSource;
-        audioSource.volume = 0.5f;
-        AudioSystem.Play();
 
         isRespawning = false;
 
@@ -40,6 +38,10 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         spawnedMeteorites = MeteoriteSpawner.Instance.SpawnedMeteorites;
+
+        // 播放飛行時音效
+        audioSource.volume = 0.5f;
+        AudioSystem.Play();
     }
 
     void OnEnable()
