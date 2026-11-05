@@ -1,90 +1,76 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SoundSystem : MonoBehaviour
+[RequireComponent(typeof(AudioSource))]
+public class AudioSystem : MonoBehaviour
 {
     /* 該腳本尚處於施工階段 */
+    /* 第一階段已結束，成功實作不重疊播放相同音訊的 PlayOneInstance() 方法 */
 
-    public static SoundSystem Instance;
+    public static AudioSystem Instance;
 
-    [SerializeField, Tooltip("音效播放列表，用於管理所有經常播放的音效片段。（註：可序列化字典只適用於 6.6 及以上版本）")]
-    private Dictionary<AudioClip, AudioSource> playlist;
+    private AudioSource _audioSource;
+    private readonly HashSet<AudioClip> _playingClips = new();
 
-    private AudioClip _mutexAudio;
+    public static AudioSource AudioSource
+    {
+        get => Instance != null ? Instance._audioSource : null;
+    }
 
     void Awake()
     {
+        if (Instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
 
-        playlist = new();
+        // 遊戲中幾乎所有場景都會用到音訊播放，因此不需要銷毀再重建浪費性能。
+        DontDestroyOnLoad(gameObject);
 
-        _mutexAudio = null;
+        _audioSource = GetComponent<AudioSource>();
     }
 
-    public void AddPlayList(AudioClip audioClip)
+    public static void Play(ulong delay = 0)
     {
-        if (!playlist.ContainsKey(audioClip))
-        {
-            AudioSource audioSource = gameObject.AddComponent<AudioSource>();
-            audioSource.clip = audioClip;
-            audioSource.playOnAwake = false;
+        /* 外部腳本呼叫 Play() 方法時不必再寫成 AudioSystem.Instance?._audioSource.Play(delay); */
 
-            playlist.Add(audioClip, audioSource);
-        }
+        if (Instance != null) Instance._audioSource.Play(delay);
     }
 
-    public void RemovePlayList(AudioClip audioClip)
+    public static void PlayOneShot(AudioClip clip, float volumeScale = 1f)
     {
-        if (playlist.ContainsKey(audioClip))
-        {
-            playlist.Remove(audioClip);
-        }
-        else
-        {
-            Debug.LogWarning("AudioClip not found in playlist.", this);
-        }
+        /* 外部腳本呼叫 PlayOneShot() 方法時不必再寫成 AudioSystem.Instance?._audioSource.PlayOneShot(clip, volumeScale); */
+
+        if (Instance != null) Instance._audioSource.PlayOneShot(clip, volumeScale);
     }
 
-    public void PlayOneInstance(AudioClip audioClip, float volume = 1f, bool isMutex = false)
+    public static void PlayOneInstance(AudioClip clip, float volumeScale = 1f)
     {
-        if (playlist.ContainsKey(audioClip))
-        {
-            if (isMutex)
-            {
-                if (_mutexAudio != null) playlist[_mutexAudio].Pause();
-                _mutexAudio = audioClip;
-            }
+        /* 外部腳本呼叫 PlayOneInstance() 方法時不必再寫成 AudioSystem.Instance?.PlayOneInstance_(clip, volumeScale); */
 
-            playlist[audioClip].volume = volume;
-            if (!playlist[audioClip].isPlaying) playlist[_mutexAudio].Play();
-        }
-        else
-        {
-            Debug.LogWarning("AudioClip not found in playlist.", this);
-        }
+        if (Instance != null) Instance.PlayOneInstance_(clip, volumeScale);
     }
 
-    public void Pause(AudioClip audioClip)
+    void PlayOneInstance_(AudioClip clip, float volumeScale = 1f)
     {
-        if (playlist.ContainsKey(audioClip))
-        {
-            playlist[audioClip].Pause();
-        }
-        else
-        {
-            Debug.LogWarning("AudioClip not found in playlist.", this);
-        }
+        if (clip == null) return;
+
+        if (_playingClips.Contains(clip)) return;
+        else _playingClips.Add(clip);
+
+        StartCoroutine(TrackPlayback(clip, volumeScale));
     }
 
-    public void Mute(AudioClip audioClip)
+    IEnumerator TrackPlayback(AudioClip clip, float volumeScale)
     {
-        if (playlist.ContainsKey(audioClip))
-        {
-            playlist[audioClip].volume = 0f;
-        }
-        else
-        {
-            Debug.LogWarning("AudioClip not found in playlist.", this);
-        }
+        _audioSource.PlayOneShot(clip, volumeScale);
+
+        yield return new WaitForSecondsRealtime(clip.length);
+
+        _playingClips.Remove(clip);
     }
 }

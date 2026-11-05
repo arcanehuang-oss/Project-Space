@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using System.Collections.Generic;
+[RequireComponent(typeof(UIDocument))]
 
+[RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
 {
     private InputSystem_Actions inputActions;
@@ -14,7 +16,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private List<AudioClip> audioClips;
 
     private bool isRespawning;
-    private float playingTime;
 
     void Awake()
     {
@@ -27,12 +28,11 @@ public class PlayerController : MonoBehaviour
 
         // 初始化內部組件並播放飛行時音效
         rb = GetComponent<Rigidbody>();
-        audioSource = GetComponent<AudioSource>();
+        audioSource = AudioSystem.AudioSource;
         audioSource.volume = 0.5f;
-        audioSource.Play();
+        AudioSystem.Play();
 
         isRespawning = false;
-        playingTime = Time.time - 1.5f;
 
         fadePanel.RegisterCallback<TransitionEndEvent>(OnTransitionEnd);
     }
@@ -73,7 +73,7 @@ public class PlayerController : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        audioSource.PlayOneShot(audioClips[1]);
+        AudioSystem.PlayOneShot(audioClips[1]);
         rb.linearVelocity = Vector3.zero;
         FadeOut();
         isRespawning = true;
@@ -105,11 +105,7 @@ public class PlayerController : MonoBehaviour
                 // 如果玩家順利通過隕石，則播放歡呼音效（開始播放歡呼音效時，直到播放結束前不再繼續播放歡呼音效）
                 if (Vector3.Distance(transform.position, spawnedMeteorites[i].transform.position) < 5f && spawnedMeteorites[i].transform.position.z < transform.position.z - 1f)
                 {
-                    if (Time.time - playingTime > 1.5f)
-                    {
-                        audioSource.PlayOneShot(audioClips[2], 0.2f);
-                        playingTime = Time.time;
-                    }
+                    AudioSystem.PlayOneInstance(audioClips[2], 0.2f);
                 }
             }
         }
