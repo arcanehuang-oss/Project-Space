@@ -2,6 +2,8 @@
 
 點擊螢幕觸發輪盤旋轉，並且當輪盤旋轉速度足夠高時還會從中心向外發射火花粒子特效。輪盤每旋轉約 45 度會觸發一次旋轉音效。製作過程中沒有遇到任何問題。
 
+https://youtu.be/eN9V1dTDxi8
+
 # HW4: 流浪地球
 
 包括三種音效，分別為：
@@ -15,7 +17,7 @@ https://youtu.be/Z9UBi9YaQBk
 
 ## 遇到的問題
 
-1. 由於腳本中決定是否觸發歡呼音效（即飛過障礙物音效）的條件是：有障礙距離玩家很近、但位置在玩家的身後；該條件在 `FixedUpdate` 方法內每隔約 1/50 秒的時間執行一次，會導致歡呼音效在一定時間內連續重疊播放。該問題已經通過 `Assets/Scenes/Ch05/Scripts/音響系統.cs` 獲得更優雅的解決方案（即 `PlayOneDistance` 方法）。
+1. 由於腳本中決定是否觸發歡呼音效（即飛過障礙物音效）的條件是：有障礙距離玩家很近、但位置在玩家的身後；該條件在 `FixedUpdate` 方法內每隔約 1/50 秒的時間執行一次，會導致歡呼音效在一定時間內連續重疊播放。該問題已經通過 `Assets/Scenes/Ch05/Scripts/音響系統.cs` 獲得更優雅的解決方案（即 `PlayOneInstance` 方法）。
 
 # HW5: 初次收服伊布！
 
@@ -25,7 +27,7 @@ https://youtu.be/Z9UBi9YaQBk
 
 另有從寶可夢音效庫中下載而來的本傳戰鬥 BGM 隨 `AudioSource` 組件循環放送。
 
-https://youtube.com/shorts/ctuAtLcxlgU
+https://youtu.be/1y4eVIWlWBM
 
 ## 遇到的問題
 
