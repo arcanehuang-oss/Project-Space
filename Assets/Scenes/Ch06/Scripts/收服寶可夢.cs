@@ -16,6 +16,7 @@ public class PokeCapture : MonoBehaviour
     void OnThrow()
     {
         /* 已在丟球動畫中註冊為動畫事件 */
+        if (pokeBall == null) return;
 
         pokeBall.SetActive(true);
         pokeBall.GetComponent<Rigidbody>().AddForce(Vector3.forward * 15f, ForceMode.Impulse);

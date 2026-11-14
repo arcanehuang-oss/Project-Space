@@ -28,7 +28,6 @@ public class PlayerController : MonoBehaviour
 
         // 初始化內部組件
         rb = GetComponent<Rigidbody>();
-        audioSource = AudioSystem.AudioSource;
 
         isRespawning = false;
 
@@ -40,6 +39,7 @@ public class PlayerController : MonoBehaviour
         spawnedMeteorites = MeteoriteSpawner.Instance.SpawnedMeteorites;
 
         // 播放飛行時音效
+        audioSource = AudioSystem.AudioSource;
         audioSource.volume = 0.5f;
         AudioSystem.Play();
     }
@@ -105,7 +105,7 @@ public class PlayerController : MonoBehaviour
             for (int i = 0; i < spawnedMeteorites.Count; ++i)
             {
                 // 如果玩家順利通過隕石，則播放歡呼音效（開始播放歡呼音效時，直到播放結束前不再繼續播放歡呼音效）
-                if (Vector3.Distance(transform.position, spawnedMeteorites[i].transform.position) < 5f && spawnedMeteorites[i].transform.position.z < transform.position.z - 1f)
+                if (Vector3.Distance(transform.position, spawnedMeteorites[i].transform.position) < 3f && spawnedMeteorites[i].transform.position.z < transform.position.z - 0.5f)
                 {
                     AudioSystem.PlayOneInstance(audioClips[2], 0.2f);
                 }

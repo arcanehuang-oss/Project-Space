@@ -14,7 +14,7 @@ public class PokeBallController : MonoBehaviour
     [SerializeField] private ParticleSystem _capturedFlash;
 
     private Vector3 _capturePosition = new(90, 1, 55);
-    private float _captureTime = 0.8f;
+    private readonly float _captureTime = 0.8f;
     private bool _isCapturing;
 
     private void Awake()
@@ -88,5 +88,11 @@ public class PokeBallController : MonoBehaviour
         _capturedPokemon.gameObject.SetActive(false);
 
         print("Pokemon Captured!");
+
+        WaitForSeconds _waitFor1Seconds = new(1f);
+        yield return _waitFor1Seconds;
+
+        // 在收服完成後，將精靈球物件銷毀。
+        Destroy(gameObject);
     }
 }
